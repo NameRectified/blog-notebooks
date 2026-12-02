@@ -39,6 +39,23 @@ Markdown cells only use `#hide`, written without a space so it is not a
 heading. The source notebook still contains the hidden cells and the directive
 comments.
 
+## Publish a notebook from another folder
+
+Notebooks often live in a course repo or a scratch folder. Copy one in and
+render its post in a single step:
+
+```sh
+npm run notebook:publish -- ~/code/ml-zoomcamp/03-experiment.ipynb
+```
+
+The file keeps its own name inside `notebooks/`, then the converter runs on it.
+Pass `--force` to replace an existing notebook with the same name, `--name` to
+publish under a different filename, and `--slug`, `--date` or `--category`
+through to the converter.
+
+Rerunning the same command after an edit refreshes the notebook, the post and
+the images together.
+
 ## Convert it
 
 ```sh
